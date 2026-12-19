@@ -1,0 +1,18 @@
+name = "maia-chat"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+
+# Habilita Workers AI (modelos de IA grátis no free tier)
+[ai]
+binding = "AI"
+
+# Rate limiting para evitar abuso (10 requisições/minuto por IP)
+[[unsafe.bindings]]
+name = "RATE_LIMITER"
+type = "ratelimit"
+namespace_id = "1001"
+simple = { limit = 10, period = 60 }
+
+# Observability liga logs
+[observability]
+enabled = true
