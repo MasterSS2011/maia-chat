@@ -231,7 +231,7 @@ export default {
 
     // Chama o Llama 3.1 8B via Workers AI
     try {
-      const aiResponse = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
+      const aiResponse = await env.AI.run('@cf/meta/llama-3.3-70b-instruct-fp8-fast', {
         messages: aiMessages,
         max_tokens: 300,
         temperature: 0.7,
