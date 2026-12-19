@@ -229,7 +229,7 @@ export default {
       ...recentMessages,
     ];
 
-    // Chama o Llama 3.1 8B via Workers AI
+    // Chama o Llama 3.3 70B via Workers AI
     try {
       const aiResponse = await env.AI.run('@cf/meta/llama-3.3-70b-instruct-fp8-fast', {
         messages: aiMessages,
@@ -241,9 +241,25 @@ export default {
         ? 'Sorry, I had a technical issue. Please try again or talk to our specialist on WhatsApp: https://wa.me/5548998370848'
         : 'Desculpe, tive um problema técnico. Tenta novamente ou fala com nosso especialista no WhatsApp: https://wa.me/5548998370848');
 
+      const finalReply = reply.trim();
+      const offerWhats = shouldOfferWhatsApp(lastUserMsg, lang);
+
+      // ============================================================
+      // LOG DE CONVERSA (acessível em Observability > Logs)
+      // Para consultar: Cloudflare > Workers > maia-chat > Observability
+      // Filtra por "MAIA_CHAT" pra ver só as conversas
+      // ============================================================
+      console.log('MAIA_CHAT', JSON.stringify({
+        lang: lang,
+        user_question: lastUserMsg,
+        maia_answer: finalReply,
+        offered_whatsapp: offerWhats,
+        timestamp: new Date().toISOString(),
+      }));
+
       return new Response(JSON.stringify({
-        reply: reply.trim(),
-        shouldOfferWhatsApp: shouldOfferWhatsApp(lastUserMsg, lang),
+        reply: finalReply,
+        shouldOfferWhatsApp: offerWhats,
       }), {
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
